@@ -1,0 +1,255 @@
+/* ---------- Colors ---------- */
+:root {
+  --gold: #ffc857;
+  --green: #3ddc97;
+  --text: #f4ead8;
+  --muted: #b9a98f;
+  --line: rgba(255, 200, 87, 0.25);
+}
+
+* { box-sizing: border-box; }
+
+/* ---------- Cave background ---------- */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 90px 16px 32px;
+  color: var(--text);
+  font-family: "Fredoka", system-ui, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 108%, rgba(255, 150, 40, 0.42), transparent 55%),
+    radial-gradient(ellipse at 8% 0%, rgba(61, 220, 151, 0.16), transparent 45%),
+    radial-gradient(ellipse at 92% 0%, rgba(130, 100, 255, 0.12), transparent 45%),
+    linear-gradient(#0c0907, #170f08);
+  background-attachment: fixed;
+}
+
+/* Rocky stalactites hanging from the top */
+.stalactites {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 84px;
+  pointer-events: none;
+  background: linear-gradient(#040302, #20160d);
+  clip-path: polygon(0 0, 100% 0, 100% 40%, 95% 78%, 91% 38%, 85% 95%, 79% 42%, 71% 70%, 63% 32%, 56% 92%, 48% 42%, 41% 78%, 33% 34%, 26% 88%, 18% 42%, 10% 74%, 5% 36%, 0 58%);
+}
+
+/* Floating embers: two layers moving up at different speeds */
+.embers::before,
+.embers::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.embers::before {
+  background-image:
+    radial-gradient(2px 2px at 40px 60px, #ffb347, transparent),
+    radial-gradient(1.5px 1.5px at 150px 180px, #ffd98a, transparent),
+    radial-gradient(2px 2px at 220px 110px, #ff8a3d, transparent);
+  background-size: 260px 260px;
+  animation: rise 16s linear infinite;
+}
+
+.embers::after {
+  background-image:
+    radial-gradient(1.5px 1.5px at 90px 200px, #ffd98a, transparent),
+    radial-gradient(2.5px 2.5px at 190px 40px, #ffa24d, transparent);
+  background-size: 340px 340px;
+  animation: rise 26s linear infinite;
+}
+
+@keyframes rise {
+  from { background-position-y: 0; }
+  to   { background-position-y: -340px; }
+}
+
+/* ---------- Card (gold to green glowing border) ---------- */
+.card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 560px);
+  padding: 32px 28px;
+  border: 2px solid transparent;
+  border-radius: 28px;
+  background:
+    linear-gradient(#1d150e, #150f09) padding-box,
+    linear-gradient(145deg, var(--gold), rgba(255, 200, 87, 0.08) 45%, var(--green)) border-box;
+  box-shadow: 0 0 60px rgba(255, 160, 40, 0.22), 0 28px 70px rgba(0, 0, 0, 0.65);
+}
+
+.center { text-align: center; }
+
+/* Round gold medallion around the big emoji */
+.big-icon {
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 10px;
+  display: grid;
+  place-items: center;
+  font-size: 3.2rem;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 200, 87, 0.6);
+  background:
+    radial-gradient(circle at 35% 28%, rgba(255, 200, 87, 0.35), rgba(255, 200, 87, 0.04) 70%),
+    #120c07;
+  box-shadow: 0 0 32px rgba(255, 200, 87, 0.35), inset 0 0 22px rgba(255, 200, 87, 0.15);
+}
+
+/* ---------- Text ---------- */
+h1, h2 {
+  margin: 6px 0 20px;
+  text-align: center;
+  font-weight: 600;
+  color: var(--gold);
+  text-shadow: 0 0 20px rgba(255, 200, 87, 0.45);
+}
+h1 { font-size: 2.8rem; line-height: 1.1; }
+h2 { font-size: 1.75rem; line-height: 1.2; }
+
+/* Small glowing line under each title */
+h1::after,
+h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 3px;
+  margin: 12px auto 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.intro, .story {
+  margin: 0 0 24px;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  text-align: center;
+}
+.intro { color: var(--muted); }
+
+/* ---------- Status pills ---------- */
+.status {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.status span {
+  padding: 7px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 0.95rem;
+}
+
+.status strong {
+  color: var(--gold);
+  text-shadow: 0 0 10px rgba(255, 200, 87, 0.6);
+}
+
+.ending-label {
+  width: fit-content;
+  margin: 0 auto 22px;
+  padding: 7px 22px;
+  border: 2px solid var(--green);
+  border-radius: 999px;
+  background: rgba(61, 220, 151, 0.1);
+  color: var(--green);
+  font-weight: 600;
+  box-shadow: 0 0 22px rgba(61, 220, 151, 0.35);
+}
+
+/* ---------- Buttons ---------- */
+#choices {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  counter-reset: choice;   /* numbers 1, 2 appear on the buttons by CSS only */
+}
+
+.choice, .main-btn {
+  width: 100%;
+  padding: 15px 20px;
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 18px;
+  transition: transform 0.1s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid var(--line);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.5);
+  counter-increment: choice;
+}
+
+.choice::before {
+  content: counter(choice);
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #2a1a02;
+  font-weight: 600;
+  box-shadow: 0 0 14px rgba(255, 200, 87, 0.5);
+}
+
+.choice:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.5), 0 0 26px rgba(255, 200, 87, 0.35);
+}
+
+.main-btn {
+  color: #2a1a02;
+  font-weight: 600;
+  border: none;
+  background: linear-gradient(145deg, #ffe08a, var(--gold) 60%, #f0a830);
+  box-shadow: 0 4px 0 #b8841c, 0 0 30px rgba(255, 200, 87, 0.5);
+}
+
+.main-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #b8841c, 0 0 42px rgba(255, 200, 87, 0.75);
+}
+
+.choice:active, .main-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+}
+
+.choice:focus-visible, .main-btn:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+
+/* ---------- Small phones ---------- */
+@media (max-width: 420px) {
+  body { padding-top: 76px; }
+  .card { padding: 24px 18px; }
+  h1 { font-size: 2.2rem; }
+  .big-icon { width: 88px; height: 88px; font-size: 2.7rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .embers::before, .embers::after { animation: none; }
+  .choice, .main-btn { transition: none; }
+}
